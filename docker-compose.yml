@@ -1,0 +1,13 @@
+name: product-management
+
+services:
+  ms-catalog:
+    build: .
+    ports:
+      - "9201:8080"
+    networks:
+      - product-management_network
+
+networks:
+  product-management_network:
+    external: true

@@ -1,0 +1,15 @@
+name: product-management
+
+services:
+  ms-catalog-dev:
+    build: .
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+    ports:
+      - "9101:8080"
+    networks:
+      - product-management_network
+
+networks:
+  product-management_network:
+    external: true
