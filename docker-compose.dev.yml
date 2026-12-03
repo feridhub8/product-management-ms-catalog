@@ -3,7 +3,9 @@ name: product-management
 services:
   ms-catalog-dev:
     build: .
+    env_file: .env.dev
     environment:
+      DB_HOST: postgres
       SPRING_PROFILES_ACTIVE: dev
     ports:
       - "9101:8080"

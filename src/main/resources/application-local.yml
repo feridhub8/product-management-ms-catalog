@@ -1,6 +1,13 @@
 server:
   port: 9001
 
+spring:
+  config:
+    import: optional:file:.env.dev[.properties]
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/catalogDev
+    username: catalogDev
+
 springdoc:
   api-docs:
     enabled: true

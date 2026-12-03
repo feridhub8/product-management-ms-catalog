@@ -3,6 +3,9 @@ name: product-management
 services:
   ms-catalog:
     build: .
+    env_file: .env
+    environment:
+      DB_HOST: postgres
     ports:
       - "9201:8080"
     networks:
