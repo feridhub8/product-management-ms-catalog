@@ -1,0 +1,48 @@
+# OS files
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# IDE and editor files
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.project
+.classpath
+.settings/
+*.swp
+*.swo
+*~
+
+# Build output
+build/
+.gradle/
+out/
+bin/
+target/
+*.class
+# Keep the Gradle wrapper
+!gradle/wrapper/gradle-wrapper.jar
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.jks
+.claude/settings.local.json
+
+# Logs
+*.log
+logs/
+
+# Tool output
+graphify-out/
