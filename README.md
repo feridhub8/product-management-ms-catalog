@@ -14,6 +14,22 @@ Specs and changes for this service live in the `product-management-specs` reposi
 
 API docs (`/v3/api-docs`, `/swagger-ui.html`) are available in local and dev only.
 
+## API
+
+| Method | Path | Result |
+|---|---|---|
+| `POST` | `/products` | 201, the created product |
+| `GET` | `/products?page=0&size=20` | 200, a page of products, newest first (`size` at most 100) |
+| `GET` | `/products/{id}` | 200, the product |
+| `PUT` | `/products/{id}` | 200, the updated product (name, description, price are replaced) |
+| `DELETE` | `/products/{id}` | 204 |
+
+A product has `id`, `name` (required, at most 200 characters), `description` (optional), `price` (required, greater than 0, two decimals), `createdAt` and `updatedAt`.
+
+Deleting is a soft delete: the row stays in the `product` table with `is_deleted = true` and `deleted_at` set to the deletion time, but the API treats the product as gone (404 on read, update and delete, and missing from the list).
+
+Errors are returned as `ProblemDetail` (`application/problem+json`): 400 for invalid input, 404 for unknown or deleted products.
+
 ## Requirements
 
 - The tools from `product-management-infrastructure` must be running (`docker compose up -d` there). The service does not start without its database.

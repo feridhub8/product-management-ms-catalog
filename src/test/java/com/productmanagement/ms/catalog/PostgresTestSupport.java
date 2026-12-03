@@ -10,7 +10,7 @@ import org.testcontainers.utility.MountableFile;
  * Only host, port and password are passed to Spring, so each profile's own datasource
  * settings still choose the database and the user.
  */
-abstract class PostgresTestSupport {
+public abstract class PostgresTestSupport {
 
 	static final String DB_PASSWORD = "test";
 
