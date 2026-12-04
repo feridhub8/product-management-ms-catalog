@@ -1,6 +1,7 @@
 package com.productmanagement.ms.catalog.dto;
 
 import java.math.BigDecimal;
+import java.util.UUID;
 
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotBlank;
@@ -26,5 +27,8 @@ public class ProductRequest {
 	@Positive
 	@Digits(integer = 10, fraction = 2)
 	private BigDecimal price;
+
+	@NotNull
+	private UUID categoryId;
 
 }

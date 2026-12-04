@@ -18,8 +18,10 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import com.productmanagement.ms.catalog.dto.ProductRequest;
 import com.productmanagement.ms.catalog.entity.Product;
+import com.productmanagement.ms.catalog.exception.InvalidCategoryException;
 import com.productmanagement.ms.catalog.exception.ProductNotFoundException;
 import com.productmanagement.ms.catalog.mapper.ProductMapper;
+import com.productmanagement.ms.catalog.repository.CategoryRepository;
 import com.productmanagement.ms.catalog.repository.ProductRepository;
 
 @ExtendWith(MockitoExtension.class)
@@ -29,6 +31,9 @@ class ProductServiceTests {
 
 	@Mock
 	private ProductRepository productRepository;
+
+	@Mock
+	private CategoryRepository categoryRepository;
 
 	@Mock
 	private ProductMapper productMapper;
@@ -48,11 +53,8 @@ class ProductServiceTests {
 	@Test
 	void updateUnknownProductThrowsNotFoundAndSavesNothing() {
 		when(productRepository.findById(UNKNOWN_ID)).thenReturn(Optional.empty());
-		ProductRequest request = new ProductRequest();
-		request.setName("Desk");
-		request.setPrice(new BigDecimal("10.00"));
 
-		assertThatThrownBy(() -> productService.update(UNKNOWN_ID, request))
+		assertThatThrownBy(() -> productService.update(UNKNOWN_ID, request(UUID.randomUUID())))
 				.isInstanceOf(ProductNotFoundException.class);
 		verify(productRepository, never()).saveAndFlush(any());
 	}
@@ -64,6 +66,25 @@ class ProductServiceTests {
 		assertThatThrownBy(() -> productService.delete(UNKNOWN_ID))
 				.isInstanceOf(ProductNotFoundException.class);
 		verify(productRepository, never()).softDelete(any(Product.class));
+	}
+
+	@Test
+	void createWithUnknownCategoryThrowsInvalidCategoryAndSavesNothing() {
+		UUID categoryId = UUID.randomUUID();
+		when(categoryRepository.findById(categoryId)).thenReturn(Optional.empty());
+
+		assertThatThrownBy(() -> productService.create(request(categoryId)))
+				.isInstanceOf(InvalidCategoryException.class)
+				.hasMessage("Category " + categoryId + " not found");
+		verify(productRepository, never()).saveAndFlush(any());
+	}
+
+	private static ProductRequest request(UUID categoryId) {
+		ProductRequest request = new ProductRequest();
+		request.setName("Desk");
+		request.setPrice(new BigDecimal("10.00"));
+		request.setCategoryId(categoryId);
+		return request;
 	}
 
 }

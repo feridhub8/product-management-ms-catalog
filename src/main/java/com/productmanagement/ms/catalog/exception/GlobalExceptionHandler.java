@@ -14,10 +14,22 @@ import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExcep
 @RestControllerAdvice
 public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
-	@ExceptionHandler(ProductNotFoundException.class)
+	@ExceptionHandler({ ProductNotFoundException.class, CategoryNotFoundException.class })
 	@ResponseStatus(HttpStatus.NOT_FOUND)
-	public ProblemDetail handleProductNotFound(ProductNotFoundException exception) {
+	public ProblemDetail handleNotFound(RuntimeException exception) {
 		return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, exception.getMessage());
+	}
+
+	@ExceptionHandler(InvalidCategoryException.class)
+	@ResponseStatus(HttpStatus.BAD_REQUEST)
+	public ProblemDetail handleInvalidCategory(InvalidCategoryException exception) {
+		return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, exception.getMessage());
+	}
+
+	@ExceptionHandler({ CategoryNameTakenException.class, CategoryInUseException.class })
+	@ResponseStatus(HttpStatus.CONFLICT)
+	public ProblemDetail handleConflict(RuntimeException exception) {
+		return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, exception.getMessage());
 	}
 
 }

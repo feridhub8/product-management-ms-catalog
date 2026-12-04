@@ -21,6 +21,8 @@ public class ProductResponse {
 
 	private BigDecimal price;
 
+	private CategorySummaryResponse category;
+
 	private Instant createdAt;
 
 	private Instant updatedAt;

@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.productmanagement.ms.catalog.dto.ProductRequest;
@@ -39,9 +40,9 @@ public class ProductController {
 	}
 
 	@GetMapping
-	public PagedModel<ProductResponse> list(@ParameterObject
+	public PagedModel<ProductResponse> list(@RequestParam(required = false) UUID categoryId, @ParameterObject
 			@PageableDefault(size = 20, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable) {
-		return new PagedModel<>(productService.list(pageable));
+		return new PagedModel<>(productService.list(categoryId, pageable));
 	}
 
 	@GetMapping("/{id}")

@@ -1,0 +1,21 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-add-product-category
+      author: product-management
+      changes:
+        - addColumn:
+            tableName: product
+            columns:
+              - column:
+                  name: category_id
+                  type: uuid
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_product_category
+                    references: category(id)
+        - createIndex:
+            tableName: product
+            indexName: idx_product_category_id
+            columns:
+              - column:
+                  name: category_id
