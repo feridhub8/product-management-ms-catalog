@@ -14,6 +14,8 @@ Specs and changes for this service live in the `product-management-specs` reposi
 
 API docs (`/v3/api-docs`, `/swagger-ui.html`) are available in local and dev only.
 
+Swagger UI has an Authorize button for a bearer (JWT) token and keeps the token across page reloads. The service does not check tokens yet; that comes with ms-auth.
+
 ## API
 
 | Method | Path | Result |

@@ -3,6 +3,7 @@ package com.productmanagement.ms.catalog.controller;
 import java.net.URI;
 import java.util.UUID;
 
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
@@ -38,7 +39,7 @@ public class ProductController {
 	}
 
 	@GetMapping
-	public PagedModel<ProductResponse> list(
+	public PagedModel<ProductResponse> list(@ParameterObject
 			@PageableDefault(size = 20, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable) {
 		return new PagedModel<>(productService.list(pageable));
 	}
